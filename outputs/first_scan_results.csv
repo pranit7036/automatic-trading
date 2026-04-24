@@ -1,0 +1,7 @@
+"trade_date","symbol","r1","ratio","r2","pass","notes"
+"2026-04-15","AXISBANK","True","0.022111","True","True","Clear pass case"
+"2026-04-15","BAJFINANCE","False","0.029508","True","False","R1 fail only"
+"2026-04-15","ADANIPORTS","True","0.045802","False","False","R2 fail only"
+"2026-04-15","NIFTY","True","0","True","True","Boundary ratio equals zero"
+"2026-04-15","BANKNIFTY","True","0.03","True","True","Boundary ratio equals 0.03"
+"2026-04-15","TESTWARM","False","NaN","False","False","Placeholder for warmup or invalid data handling"

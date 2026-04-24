@@ -1,0 +1,2 @@
+scan_date,raw_input_rows,rows_after_date_filter,unique_symbols_after_normalization,in_universe_count,not_in_universe_count,expected_count,actual_count,matched_count,missing_in_actual,extra_in_actual,accuracy_percent,target_threshold_percent,threshold_pass
+2026-04-23,105,105,105,105,0,105,105,105,0,0,100.0,80.0,True

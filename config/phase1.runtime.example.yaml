@@ -1,0 +1,34 @@
+phase: phase1
+status: draft_for_signoff
+
+data:
+  universe_csv: Dhan - Nse Fno Lot Size.csv
+  source: nse_bhavcopy_eod
+
+universe:
+  symbol_column: Symbol
+  include_indices: true
+  index_detection:
+    screener_url_contains: /index/
+
+scanner_rules:
+  chartink_reference_id: 33489
+  chartink_expression: ( daily volume > daily sma ( daily volume , 20 ) * 0.5 and ( daily max ( 4 , daily high ) - daily close ) / daily max ( 4 , daily high ) <= 0.03 )
+  r1: DailyVolume > SMA20Volume * 0.5
+  r2_ratio: (MaxHigh4 - DailyClose) / MaxHigh4
+  r2_condition: r2_ratio <= 0.03
+  max_high_window_days: 4
+  max_window_includes_current_day: true
+
+schedule_ist:
+  primary_eod_run: 16:15-18:00
+  optional_refresh_run: 20:00-21:00
+
+workflow:
+  selection_timeframe: daily
+  selection_timing: T-1
+  execution_management_timeframe: 5m-15m
+
+phase_gate:
+  block_phase2_until_signoff: true
+  signoff_checklist: docs/phase1/05-signoff-checklist.md
