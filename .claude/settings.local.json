@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/build_date_scan_from_source.py --actual-input-file inputs/scan_sources/2026-04-21_scan_source.csv --scan-date 2026-04-21 --project-root . --clear-stale-expected)"
+    ]
+  }
+}

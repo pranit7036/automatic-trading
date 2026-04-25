@@ -1,0 +1,84 @@
+{
+  "project": "automatic-trading",
+  "phase": "phase1",
+  "description": "Task runner config for the Automatic Trading System. Run tasks using: python run.py <task-name> [options]",
+
+  "defaults": {
+    "project_root": ".",
+    "universe_file": "Dhan - Nse Fno Lot Size.csv"
+  },
+
+  "tasks": {
+    "scan": {
+      "description": "Run live scanner (fetch OHLCV from Yahoo Finance, apply R1+R2 rules) for a date",
+      "script": "scripts/run_scanner_for_date.py",
+      "required_args": ["scan-date"],
+      "optional_args": ["expected-input-file", "clear-stale-expected"],
+      "outputs": [
+        "inputs/scan_sources/<scan-date>_scan_source.csv",
+        "results/actual/<scan-date>.csv",
+        "results/comparison/<scan-date>_summary.csv",
+        "results/comparison/<scan-date>_missing_in_actual.csv",
+        "results/comparison/<scan-date>_extra_in_actual.csv",
+        "results/comparison/<scan-date>_actual_not_in_universe.csv",
+        "results/comparison/<scan-date>_expected_not_in_universe.csv",
+        "results/comparison/<scan-date>_scanner_detail.csv"
+      ],
+      "examples": [
+        "python run.py scan 2026-04-20",
+        "python run.py scan 2026-04-20 --expected inputs/scan_sources/2026-04-20_expected.csv",
+        "python run.py scan 2026-04-20 --clear-stale-expected"
+      ]
+    },
+
+    "scan:from-source": {
+      "description": "Process an existing Chartink drilldown CSV export (no live data fetch)",
+      "script": "scripts/build_date_scan_from_source.py",
+      "required_args": ["scan-date", "actual-input-file"],
+      "optional_args": ["expected-input-file", "clear-stale-expected"],
+      "outputs": [
+        "results/actual/<scan-date>.csv",
+        "results/expected/<scan-date>.csv",
+        "results/comparison/<scan-date>_summary.csv",
+        "results/comparison/<scan-date>_missing_in_actual.csv",
+        "results/comparison/<scan-date>_extra_in_actual.csv",
+        "results/comparison/<scan-date>_actual_not_in_universe.csv",
+        "results/comparison/<scan-date>_expected_not_in_universe.csv"
+      ],
+      "examples": [
+        "python run.py scan:from-source 2026-04-22 --actual inputs/scan_sources/2026-04-22_scan_source.csv",
+        "python run.py scan:from-source 2026-04-23 --actual inputs/scan_sources/2026-04-23_scan_source.csv --expected inputs/scan_sources/2026-04-23_expected.csv"
+      ]
+    },
+
+    "compare": {
+      "description": "Compare actual vs expected results for a scan date (both must exist in results/)",
+      "script": "scripts/build_date_scan_from_source.py",
+      "note": "Use scan:from-source with both --actual and --expected to trigger comparison",
+      "examples": [
+        "python run.py scan:from-source 2026-04-23 --actual inputs/scan_sources/2026-04-23_scan_source.csv --expected inputs/scan_sources/2026-04-23_expected.csv"
+      ]
+    },
+
+    "list:dates": {
+      "description": "List all scan dates that have results",
+      "examples": [
+        "python run.py list:dates"
+      ]
+    },
+
+    "list:sources": {
+      "description": "List all available scan source files",
+      "examples": [
+        "python run.py list:sources"
+      ]
+    },
+
+    "status": {
+      "description": "Show project status: counts of scans, comparisons, pending items",
+      "examples": [
+        "python run.py status"
+      ]
+    }
+  }
+}
