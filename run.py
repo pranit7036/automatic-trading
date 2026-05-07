@@ -316,8 +316,40 @@ def cmd_status():
         print()
 
 
+def cmd_scan_vcp(args: list):
+    """Run Darvas V2 (VCP) scanner for a date."""
+    if not args:
+        print("ERROR: scan-date required. Usage: python run.py scan:vcp <YYYY-MM-DD>")
+        print("Example: python run.py scan:vcp 2025-10-30")
+        sys.exit(1)
+
+    scan_date = args[0]
+    try:
+        datetime.strptime(scan_date, "%Y-%m-%d")
+    except ValueError:
+        print(f"ERROR: Invalid date format '{scan_date}'. Use YYYY-MM-DD.")
+        sys.exit(1)
+
+    cmd = [
+        sys.executable,
+        str(PROJECT_ROOT / "scripts" / "run_darvas_v2.py"),
+        "--scan-date", scan_date,
+        "--project-root", str(PROJECT_ROOT),
+    ]
+
+    print_banner()
+    print(f"Task: scan:vcp (Darvas V2) | Date: {scan_date}")
+    print(f"Command: {' '.join(cmd)}")
+    print()
+
+    result = subprocess.run(cmd)
+    sys.exit(result.returncode)
+
+
 TASK_MAP = {
     "scan": cmd_scan,
+    "scan:vcp": cmd_scan_vcp,
+    "scan:darvas": cmd_scan_vcp,  # alias
     "scan:from-source": cmd_scan_from_source,
     "scan:source": cmd_scan_from_source,  # alias
     "list:dates": lambda: cmd_list_dates(),
@@ -339,7 +371,7 @@ def main():
 
     if task in TASK_MAP:
         handler = TASK_MAP[task]
-        if task in ("scan", "scan:from-source", "scan:source"):
+        if task in ("scan", "scan:vcp", "scan:darvas", "scan:from-source", "scan:source"):
             handler(task_args)
         else:
             handler()

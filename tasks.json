@@ -31,6 +31,27 @@
       ]
     },
 
+    "scan:vcp": {
+      "description": "Darvas V2 Scanner — finds stocks forming tight boxes near highs, scored by breakout readiness",
+      "script": "scripts/run_darvas_v2.py",
+      "rules": [
+        "R1: Close > SMA50 AND Close > SMA20 (uptrend)",
+        "R2: Close >= 98% of 20-day high (near top)",
+        "R3: Close >= 105% of close 20 days ago (momentum)",
+        "R4: 10-day box width < 11% (tight consolidation)",
+        "R5: Stock near high for <= 10 days (fresh box, not slow grind)"
+      ],
+      "required_args": ["scan-date"],
+      "optional_args": [],
+      "outputs": [
+        "Darvas Updated Scans/<scan-date>.csv"
+      ],
+      "examples": [
+        "python run.py scan:vcp 2025-10-30",
+        "python run.py scan:darvas 2025-10-30"
+      ]
+    },
+
     "scan:from-source": {
       "description": "Process an existing Chartink drilldown CSV export (no live data fetch)",
       "script": "scripts/build_date_scan_from_source.py",
