@@ -1,0 +1,41 @@
+angel_one:
+  api_key: "YOUR_API_KEY"
+  client_code: "YOUR_CLIENT_CODE"
+  password: "YOUR_PASSWORD"
+  totp_secret: "YOUR_TOTP_SECRET"
+  exchange: "NSE"
+  symbol_suffix: "-EQ"
+  scrip_master_url: "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json"
+  scrip_master_cache: "data/phase2/scrip_master.json"
+
+upstox:
+  api_key: "YOUR_UPSTOX_API_KEY"
+  api_secret: "YOUR_UPSTOX_API_SECRET"
+  redirect_uri: "http://127.0.0.1:5000/callback"
+  access_token: ""
+  token_file: "data/phase2/upstox_token.json"
+
+smtp:
+  enabled: false
+  host: "smtp.gmail.com"
+  port: 587
+  user: "YOUR_GMAIL_ADDRESS"
+  password: "YOUR_GMAIL_APP_PASSWORD"
+  from: "YOUR_GMAIL_ADDRESS"
+  to:
+    - "pranitmarket@gmail.com"
+
+trade:
+  input_csv: "phase2_trade_input.csv"
+  trade_date: ""
+  gap_up_percent: 0.3
+  poll_seconds: 30
+  timezone: "Asia/Kolkata"
+  market_open: "09:15"
+  market_close: "15:30"
+  output_dir: "outputs/phase2"
+  sl:
+    lowest_low_5m: 5
+    lowest_low_15m: 5
+    pivot_left: 3
+    pivot_right: 3
